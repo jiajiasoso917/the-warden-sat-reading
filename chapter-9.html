@@ -41,11 +41,25 @@ button.secondary{background:#fff;color:var(--accent);border:1px solid var(--acce
 .card .meta{font-size:14px;color:#666;font-family:Helvetica,Arial,sans-serif}
 .note{font-size:14px;color:#666;margin-top:28px}
 footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,sans-serif}
+
+#view-start label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:15px;margin:14px 0 6px;color:var(--ink)}
+#view-start input[type=text]{display:block;width:100%;max-width:420px;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;box-sizing:border-box}
+#view-start p.meta{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#555}
+#studentBar{display:none;position:sticky;top:0;z-index:10;background:var(--card);border-bottom:2px solid var(--accent);padding:10px 4px;font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold;color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<section class="view active" id="view-ch9">
+<div id="studentBar"></div>
+<section class="view active" id="view-start">
+<h2>Start the exercise</h2>
+<label>Name 姓名 <input type="text" id="studentName" placeholder="Your name"></label>
+<label>Class 班级 <input type="text" id="studentClass" placeholder="Your class"></label>
+<p class="meta">Questions: 4 &nbsp;&middot;&nbsp; No login needed.</p>
+<button type="button" onclick="startQuiz()">Start 开始做题</button>
+</section>
+
+<section class="view" id="view-ch9">
 <p class="kicker">DIGITAL SAT INTENSIVE READING WORKSHEET</p>
 <h1>Anthony Trollope’s The Warden — Chapter IX: “The Conference”</h1>
 <div class="studentinfo"><span>Student Name: ________________________</span><span>Class / Period: _____________</span><span>Date: ___________________</span></div>
@@ -122,6 +136,18 @@ footer{margin-top:48px;font-size:13px;color:#888;font-family:Helvetica,Arial,san
 <footer>The Warden by Anthony Trollope — Chapter IX SAT-level intensive reading practice.</footer>
 </div>
 <script>
+var studentName='', studentClass='';
+function startQuiz(){
+  studentName=document.getElementById('studentName').value.trim();
+  studentClass=document.getElementById('studentClass').value.trim();
+  if(!studentName||!studentClass){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  document.getElementById('view-start').classList.remove('active');
+  document.getElementById('view-ch9').classList.add('active');
+  var bar=document.getElementById('studentBar');
+  bar.textContent=studentName+' · '+studentClass;
+  bar.style.display='block';
+  window.scrollTo({top:0});
+}
 function checkAnswers(chapter){
   var view=document.getElementById('view-ch'+chapter);
   var qs=view.querySelectorAll('.q');var score=0;
@@ -142,7 +168,7 @@ function checkAnswers(chapter){
     fb.classList.add('show');
   });
   var scoreEl=document.getElementById('score-ch'+chapter);
-  scoreEl.textContent='Score: '+score+' / '+qs.length;
+  scoreEl.textContent=studentName+' · '+studentClass+' — Score: '+score+' / '+qs.length;
   scoreEl.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function resetQuiz(chapter){
